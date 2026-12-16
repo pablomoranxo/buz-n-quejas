@@ -107,5 +107,7 @@ dialog{border:0;background:none;padding:20px;max-width:440px;width:100%;color:va
 #colilla-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);width:min(400px,88%);background:var(--lima);color:var(--neg);padding:24px 26px;box-shadow:6px 8px 0 #0004}#colilla-panel[hidden]{display:none}
 #colilla-panel h3{font:500 34px/1.05 Anybody,Impact,sans-serif;margin:0 0 8px}#colilla-panel p{margin:0 0 16px}
 #colilla-panel button{border:0;background:var(--neg);color:#fff;font-weight:600;min-height:52px;padding:0 24px}#colilla-panel button:hover{background:#5b55f5}
+.susto{position:fixed;inset:0;width:100%;height:100%;z-index:100;cursor:pointer}
+#colilla-sonido{border:0;background:none;text-decoration:underline;min-height:44px;padding:0;margin:-8px 0}
 .valor{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;padding:0;margin:14px 0 0;font-size:15px}
 @media(max-width:600px){#colilla{height:500px}.marcas{gap:4px 20px}}

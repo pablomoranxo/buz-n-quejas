@@ -15,7 +15,8 @@ const c = lienzo.getContext('2d'), quieto = matchMedia('(prefers-reduced-motion:
 const H = 600, azar = (a, b) => a + Math.random() * (b - a), elige = a => a[Math.random() * a.length | 0];
 let W = 1100, s = 1, ventanas = [], cuerdas = [], visible = false, cuadro = 0, antes = 0;
 let j = {fase: 'inicio', quedan: COLILLAS, puntos: 0}, mira = {x: 500, y: 260}, t = 0;
-let record = 0;
+let record = 0, sonido = true;
+try { sonido = localStorage.getItem('p7-sonido') !== 'no'; } catch {}
 try { record = +localStorage.getItem('p7-colilla') || 0; } catch {}
 
 const TALLA = {sabana: [96, 84], camiseta: [58, 56], calzon: [46, 34], calcetin: [24, 46]};
@@ -43,6 +44,7 @@ function salir() {
   j.vecina = {v: elige(libres), t: 0, dura: azar(2.1, 3.2), dice: ''};
 }
 function empezar() {
+  if (sonido) susto.preparar();
   medir();
   j = {fase: 'juego', quedan: COLILLAS, puntos: 0, viento: 0, tiros: [], humos: [], carteles: []};
   salir(); soplar(); marcador();
@@ -84,6 +86,11 @@ function caer({x, y}) {
   if (Math.abs(x - g.x - g.w / 2) < 34 && y > g.y + 36 && y < g.y + g.h + 8) { sumar(PUNTOS.geranio, x, y - 40); return; }
   cartel(x, y - 14, 'Al patio', true);
 }
+// Se acaban las colillas... y la vecina baja a devolverlas.
+function rematar() {
+  j.fase = 'susto'; j.vecina = null;
+  susto(lienzo, {sonido}).then(acabar);
+}
 function acabar() {
   j.fase = 'fin';
   const nuevo = j.puntos > record;
@@ -122,7 +129,7 @@ function paso(ahora) {
     if (teclas.ArrowLeft) mira.x -= d; if (teclas.ArrowRight) mira.x += d;
     if (teclas.ArrowUp) mira.y -= d; if (teclas.ArrowDown) mira.y += d;
     mira.x = Math.max(10, Math.min(W - 10, mira.x)); mira.y = Math.max(10, Math.min(520, mira.y));
-    if (!j.quedan && !j.tiros.length && !j.carteles.length) acabar();
+    if (!j.quedan && !j.tiros.length && !j.carteles.length) rematar();
   }
   dibujar();
   cuadro = visible && j.fase === 'juego' ? requestAnimationFrame(paso) : 0;
@@ -220,6 +227,9 @@ lienzo.addEventListener('keydown', e => {
 lienzo.addEventListener('keyup', e => { teclas[e.key] = false; });
 lienzo.addEventListener('blur', () => { for (const k in teclas) teclas[k] = false; });
 $('colilla-jugar').addEventListener('click', empezar);
+const voz = $('colilla-sonido'), verVoz = () => { voz.textContent = sonido ? 'Sonido: sí' : 'Sonido: no'; };
+voz.addEventListener('click', () => { sonido = !sonido; try { localStorage.setItem('p7-sonido', sonido ? 'si' : 'no'); } catch {} verVoz(); });
+verVoz();
 let ancho = 0;
 new ResizeObserver(() => { if (lienzo.clientWidth !== ancho) { ancho = lienzo.clientWidth; medir(); } }).observe(lienzo);
 new IntersectionObserver(e => { visible = e[0].isIntersecting; arrancar(); }, {threshold: .15}).observe(lienzo);
