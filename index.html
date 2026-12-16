@@ -45,16 +45,21 @@
 <div class="filtros" role="group" aria-label="Filtrar notas" id="filtros"></div>
 <p id="vacio" hidden>Todavía no ha escrito nadie. <a href="#buzon">Echa la primera queja</a> y que tiemble el ascensor.</p>
 <div id="vuestras" class="estanteria"></div><p class="fic" id="fic">El culebrón, de izquierda a derecha. Pasa por los lomos o tócalos para abrir cada nota. Vecinos, pisos y humedades son inventados.</p><div id="notas" class="estanteria"></div></section>
-<section class="band" id="juegos" style="padding-top:20px"><h2>Matar el rato en el patio</h2>
-<p>La del tercero está tendiendo. Tú tienes doce colillas, mala puntería y toda la tarde.</p>
+<section class="band" id="juegos" style="padding-top:20px"><h2>Matar el rato</h2>
+<div class="filtros" role="group" aria-label="Elegir juego"><button type="button" class="et" data-juego="juego-colilla" aria-pressed="true">La colilla</button><button type="button" class="et" data-juego="juego-ascensor" aria-pressed="false">Carrera al ascensor</button></div>
+<div class="jugada" id="juego-colilla"><p>La del tercero está tendiendo. Tú tienes doce colillas, mala puntería y toda la tarde.</p>
 <div class="marcas"><span>Puntos<b id="colilla-puntos">0</b></span><span>Colillas<b id="colilla-quedan">12</b></span><span>Viento<b id="colilla-viento">nada</b></span><span>Tu récord<b id="colilla-record">0</b></span><button type="button" id="colilla-sonido">Sonido: sí</button></div>
-<div class="juego"><canvas id="colilla" tabindex="0" role="application" aria-label="Juego de puntería en el patio. Mueve la mira con las flechas y tira con la barra espaciadora."></canvas>
-<div id="colilla-panel" role="status"><h3 id="colilla-titulo">La colilla</h3><p id="colilla-texto">Apunta y pulsa para tirar. En el móvil, toca donde quieras darle. Ojo al viento, que desvía, y a la vecina, que no se está quieta.</p><button type="button" id="colilla-jugar">Encender el primero</button></div></div>
-<ul class="valor"><li>La vecina: 100</li><li>Calzoncillos: 75</li><li>Calcetín: 50</li><li>Camiseta: 25</li><li>Sábana: 10</li><li>El geranio: menos 50</li></ul></section>
+<div class="juego"><canvas id="colilla" class="lienzo" tabindex="0" role="application" aria-label="Juego de puntería en el patio. Mueve la mira con las flechas y tira con la barra espaciadora."></canvas>
+<div id="colilla-panel" class="panel" role="status"><h3 id="colilla-titulo">La colilla</h3><p id="colilla-texto">Apunta y pulsa para tirar. En el móvil, toca donde quieras darle. Ojo al viento, que desvía, y a la vecina, que no se está quieta.</p><button type="button" id="colilla-jugar">Encender el primero</button></div></div>
+<ul class="valor"><li>La vecina: 100</li><li>Calzoncillos: 75</li><li>Calcetín: 50</li><li>Camiseta: 25</li><li>Sábana: 10</li><li>El geranio: menos 50</li></ul></div>
+<div class="jugada" id="juego-ascensor" hidden><p>Estás en el ascensor. Viene alguien. Si entra, te contará algo.</p>
+<div class="marcas"><span>Viajes tranquilos<b id="asc-viajes">0</b></span><span>Paciencia<b id="asc-paciencia">3</b></span><span>Tu récord<b id="asc-record">0</b></span></div>
+<div class="juego"><canvas id="asc-lienzo" class="lienzo" tabindex="0" role="application" aria-label="Juego del ascensor. Pulsa muchas veces la barra espaciadora para cerrar las puertas antes de que llegue el vecino."></canvas>
+<div id="asc-panel" class="panel" role="status"><h3 id="asc-titulo">Carrera al ascensor</h3><p id="asc-texto">Aporrea la pantalla o la barra espaciadora para cerrar las puertas antes de que lleguen. Al de la pizza, en cambio, déjalo entrar.</p><button type="button" id="asc-jugar">Entrar sin saludar</button></div></div></div></section>
 </main>
 
 <footer id="patio"><svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="El patio de noche: luz en el 4ºC, cartel de se vende en el 2ºA y una brasa encendida en una ventana a oscuras"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#5b57a6"/><stop offset="1" stop-color="#353266"/></linearGradient></defs><rect width="1200" height="560" fill="url(#g)"/><path d="M0 0h240l70 560H0zM1200 0H960l-70 560h310z" fill="#2b2950"/><g id="ventanas"></g></svg>
 <div class="txt"><span>Portal 7. Cierren la puerta al salir.</span><a href="#buzon">Echar otra queja</a></div></footer>
 <dialog id="dlg" aria-labelledby="dt"><div class="arr"><p id="dt" class="boli"></p><p id="df" style="font-size:15px"></p><button id="cerrar">Volver a arrugarlo</button></div></dialog>
 
-<script src="estanteria.js"></script><script src="script.js"></script><script src="firma.js"></script><script src="susto.js"></script><script src="juegos.js"></script></body></html>
+<script src="estanteria.js"></script><script src="script.js"></script><script src="firma.js"></script><script src="susto.js"></script><script src="juegos.js"></script><script src="ascensor.js"></script></body></html>
