@@ -112,3 +112,15 @@ dialog{border:0;background:none;padding:20px;max-width:440px;width:100%;color:va
 .valor{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;padding:0;margin:14px 0 0;font-size:15px}
 #colilla{cursor:none}#asc-lienzo{cursor:pointer}
 @media(max-width:600px){.lienzo{height:500px}.marcas{gap:4px 20px}}
+
+/* Cursor: cigarro, dedo, boli y mano (el humo está en cursor.js) */
+#regar{border:0;background:none;color:inherit;text-decoration:underline;min-height:44px;padding:0}
+.humo{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
+@media(hover:hover) and (pointer:fine){
+html{cursor:url(cursor-cigarro.png) 4 5,auto;cursor:-webkit-image-set(url(cursor-cigarro.png) 1x,url(cursor-cigarro-2x.png) 2x) 4 5,auto;cursor:image-set(url(cursor-cigarro.png) 1x,url(cursor-cigarro-2x.png) 2x) 4 5,auto}
+html.mojado{cursor:url(cursor-mojado.png) 7 14,auto;cursor:-webkit-image-set(url(cursor-mojado.png) 1x,url(cursor-mojado-2x.png) 2x) 7 14,auto;cursor:image-set(url(cursor-mojado.png) 1x,url(cursor-mojado-2x.png) 2x) 7 14,auto}
+a,button,button.o,button.o:active,summary,label,.fila input,.fila label,.lomo,#asc-lienzo,.susto{cursor:url(cursor-dedo.png) 14 4,pointer;cursor:-webkit-image-set(url(cursor-dedo.png) 1x,url(cursor-dedo-2x.png) 2x) 14 4,pointer;cursor:image-set(url(cursor-dedo.png) 1x,url(cursor-dedo-2x.png) 2x) 14 4,pointer}
+textarea,.firma input{cursor:url(cursor-boli.png) 4 36,text;cursor:-webkit-image-set(url(cursor-boli.png) 1x,url(cursor-boli-2x.png) 2x) 4 36,text;cursor:image-set(url(cursor-boli.png) 1x,url(cursor-boli-2x.png) 2x) 4 36,text}
+.o:not(button){cursor:url(cursor-mano.png) 20 18,grab;cursor:-webkit-image-set(url(cursor-mano.png) 1x,url(cursor-mano-2x.png) 2x) 20 18,grab;cursor:image-set(url(cursor-mano.png) 1x,url(cursor-mano-2x.png) 2x) 20 18,grab}
+.o:not(button):active{cursor:url(cursor-puno.png) 20 22,grabbing;cursor:-webkit-image-set(url(cursor-puno.png) 1x,url(cursor-puno-2x.png) 2x) 20 22,grabbing;cursor:image-set(url(cursor-puno.png) 1x,url(cursor-puno-2x.png) 2x) 20 22,grabbing}
+}
