@@ -61,18 +61,28 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-size:15px;margin-bott
 .nota-priv{font-size:15px;max-width:60ch;margin:18px 0 0}
 @media(max-width:760px){#buzon{grid-template-columns:minmax(0,1fr)}.caja{max-width:270px}}
 .filtros{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 12px}
-#vuestras,#notas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 34px;align-items:start}
 #vuestras:not(:empty){margin:30px 0 56px}#notas{margin-top:30px}
-.n{position:relative}.n:nth-child(3n+2){margin-top:34px}.n:nth-child(3n){margin-top:12px}
-.p{background:var(--c);color:var(--neg);padding:20px 22px 16px;box-shadow:4px 6px 0 #0002;transform:rotate(var(--g));overflow-wrap:anywhere}
-.p p{margin:0;white-space:pre-wrap}.p footer{font:500 14px/1.35 "Instrument Sans",sans-serif;margin-top:14px;display:flex;justify-content:space-between;gap:12px}.p time{flex:none}
-.p.r{padding:11px 16px;margin:-7px 0 0 24px;z-index:1;position:relative}.p.r footer{margin-top:5px;font-size:13px}.p.r .mano{font-size:20px}.p.r .maq{font-size:15px}.p.r .seria{font-size:16px}
-.bt{display:flex;gap:16px;padding-left:24px}.bt button{border:0;background:none;text-decoration:underline;font-size:15px;min-height:44px;padding:0}
-.prueba{margin:16px auto;width:72%}.prueba svg{display:block;width:100%}
+.estanteria{display:grid;gap:52px}
+.balda{position:relative;border-bottom:1.5px solid var(--ink)}
+.libro-sitio{position:absolute;left:0;top:0}
+.libro{position:absolute;left:0;bottom:0;transform-origin:0 100% 0}
+.libro-sombra{position:absolute;left:0;bottom:-9px;height:16px;background:radial-gradient(ellipse,#0006,#0002 45%,#0000 72%);pointer-events:none}
+.lomo,.tapa{position:absolute;bottom:0;height:100%;color:var(--neg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.lomo{left:0;width:100%;border:0;border-radius:1px;padding:16px 0 12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;overflow:hidden;background:linear-gradient(90deg,#fff5,#fff0 12%,#0000 55%,#0002),var(--c)}
+.lomo-tit{writing-mode:vertical-rl;flex:1;max-height:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:start;line-height:1.2!important}
+.lomo-pie{font:500 13px/1.1 "Instrument Sans",sans-serif;text-align:center;flex:none}
+.tapa{transform-origin:0 50%;overflow:hidden;outline-offset:-4px;background:linear-gradient(90deg,#0002 0 14px,#fff6 14px 15px,#0000 15px),var(--c)}
+.tapa-dentro,.n{height:100%}
+.n{display:flex;flex-direction:column;padding-left:15px}
+.rollo{flex:1;min-height:0;overflow-y:auto;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:#0006 #0000}
+.p{background:var(--c);color:var(--neg);padding:20px 20px 14px;overflow-wrap:anywhere}
+.p p{margin:0;white-space:pre-wrap}.p footer{font:500 14px/1.35 "Instrument Sans",sans-serif;margin-top:12px;display:flex;justify-content:space-between;gap:12px}.p time{flex:none}
+.p:not(.r){background:none}
+.p.r{padding:10px 14px;margin:0 12px 6px 20px;box-shadow:2px 3px 0 #0002;transform:rotate(var(--g))}.p.r footer{margin-top:4px;font-size:13px}.p.r .mano{font-size:20px}.p.r .boli{font-size:23px}.p.r .maq{font-size:15px}.p.r .seria{font-size:16px}
+.bt{display:flex;flex-wrap:wrap;gap:0 16px;padding:0 20px}.n>.bt{border-top:1.5px solid #16161640}.bt button{border:0;background:none;color:var(--neg);text-decoration:underline;font-size:15px;min-height:44px;padding:0}
+.prueba{margin:12px auto;width:52%}.prueba svg{display:block;width:100%}
 #vacio{border:1.5px dashed var(--ink);padding:20px;margin:24px 0;max-width:560px}
 .fic{font-size:15px;margin:10px 0 0}
-@media(max-width:980px){#vuestras,#notas{grid-template-columns:repeat(2,minmax(0,1fr))}.n:nth-child(n){margin-top:0}.n:nth-child(even){margin-top:30px}}
-@media(max-width:600px){#vuestras,#notas{grid-template-columns:minmax(0,1fr);gap:26px}.n:nth-child(n){margin-top:0}}
 #patio{position:relative;background:#2b2950;color:#fff;margin-top:40px}#patio>svg{display:block;width:100%;height:clamp(430px,46vw,640px)}
 #patio .txt{position:absolute;left:max(5vw,18px);bottom:20px;right:max(5vw,18px);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;font-size:15px}
 #patio .txt a{display:inline-flex;align-items:center;min-height:44px}
@@ -87,4 +97,4 @@ dialog{border:0;background:none;padding:20px;max-width:440px;width:100%;color:va
 .firma-capa{position:absolute;z-index:-1;left:24px;right:24px;top:24px;color:#161616;pointer-events:none}
 .firma-capa[hidden]{display:none}
 .firma-capa svg{display:block;overflow:visible}
-.hoja textarea.con-firma::placeholder{color:transparent}
+.firma-capa~textarea::placeholder{color:transparent!important}

@@ -217,7 +217,6 @@ const capa = document.createElement('div');
 capa.className = 'firma-capa';
 capa.setAttribute('aria-hidden', 'true');
 campo.parentNode.insertBefore(capa, campo);
-campo.classList.add('con-firma');
 const svg = (t, a) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); return e; };
 const base = c => ACENTO[c]?.[0] ?? GIRADO[c] ?? (GLYPHS[c] ? c : '?');
 

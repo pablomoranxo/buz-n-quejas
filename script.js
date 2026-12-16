@@ -42,20 +42,22 @@ const boton=(x,f)=>{const b=el('button','',x);b.type='button';b.onclick=f;return
 const firmaDe=v=>({f:V[v][0],l:V[v][1],p:V[v][2]});
 function quitar(o,b){if(b.textContent=='Despegar'){b.textContent='¿Seguro? Despegar del todo';return}
  if(db&&!o.local)db.doc('quejas/'+o.id).delete().catch(()=>decir('No se ha podido despegar. Prueba otra vez.'));else{todas=todas.filter(q=>q.id!=o.id);ls('p7-quejas',todas);pintar()}}
-function ficha(o,hist){const n=el('div','n');n.append(papel(o));
+function ficha(o,hist){const n=el('div','rollo');n.append(papel(o));
  if(o.x){const d=el('div');d.innerHTML=zap;n.firstChild.querySelector('p').after(d.firstChild)}
  (o.r||[]).forEach(([v,t])=>n.append(papel({...firmaDe(v),t},1)));
  const b=el('div','bt');
  todas.filter(q=>q.re==o.id).sort((a,b)=>a.at-b.at).forEach(q=>{n.append(papel({...q,d:dia(q.at)},1));if(mias.includes(q.id)){const w=el('div','bt');const k=boton('Despegar',()=>quitar(q,k));w.append(k);n.append(w)}});
  b.append(boton('Contestar por debajo',()=>{respA=o.id;$('#re span').textContent='Contestas a: '+o.t.slice(0,46)+(o.t.length>46?'…':'');$('#re').hidden=false;$('#buzon').scrollIntoView();$('#txt').focus({preventScroll:true})}));
  if(!hist&&mias.includes(o.id)){const k=boton('Despegar',()=>quitar(o,k));b.append(k)}
- n.append(b);return n}
+ const c=el('div','n');c.append(n,b);return{id:o.id,lomo:o.t.replace(/\s+/g,' ').slice(0,70),pie:o.d,firma:o.f,letra:L[o.l]?o.l:'mano',color:C[o.p]||C.hueso,nodo:c}}
 const F=[['todo','Todo'],['lio','El lío del 4ºC'],['humo','El del patio'],['tuyas','Recién echadas']];
 $('#filtros').append(...F.map(([k,t])=>{const b=boton(t,()=>poner(k));b.className='et';b.dataset.k=k;return b}));
-function pintar(){const ids=new Set([...H,...todas].map(q=>q.id)),u=todas.filter(q=>!q.re||!ids.has(q.re)).sort((a,b)=>b.at-a.at);
+let pintado='';
+function pintar(){const ahora=JSON.stringify([filtro,todas,mias]);if(ahora===pintado)return;pintado=ahora;
+ const ids=new Set([...H,...todas].map(q=>q.id)),u=todas.filter(q=>!q.re||!ids.has(q.re)).sort((a,b)=>b.at-a.at);
  const vu=filtro=='todo'||filtro=='tuyas';
- $('#vuestras').replaceChildren(...(vu?u.map(q=>ficha({...q,d:dia(q.at)})):[]));
- $('#notas').replaceChildren(...H.filter(o=>filtro=='todo'||o.h.split(' ').includes(filtro)).map(o=>ficha({...firmaDe(o.v),...o},1)));
+ estanteria.montar($('#vuestras'),vu?u.map(q=>ficha({...q,d:dia(q.at)})):[]);
+ estanteria.montar($('#notas'),H.filter(o=>filtro=='todo'||o.h.split(' ').includes(filtro)).map(o=>ficha({...firmaDe(o.v),...o},1)));
  $('#vacio').hidden=!(filtro=='tuyas'&&!u.length);$('#fic').hidden=filtro=='tuyas';
  document.querySelectorAll('#filtros button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==filtro))}
 function poner(k){filtro=k;pintar()}
@@ -79,6 +81,7 @@ let enviando=false;
 form.addEventListener('submit',async e=>{e.preventDefault();if(enviando)return;const t=txt.value.trim();if(!t){decir('La hoja está en blanco. Escribe algo, aunque sea del ascensor.');txt.focus();return}
  enviando=true;const id='q'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),o={t,f:fir.value.trim()||'Anónimo',l:form.elements.l.value,p:form.elements.p.value,at:Date.now()};if(respA)o.re=respA;
  $('#caja').classList.add('abre');const vuelo=volar($('#caja'),.25,8);
+ estanteria.recordar(o.re||id);
  try{if(db){await db.doc('quejas/'+id).set(o)}else{todas.push({...o,id,local:1});ls('p7-quejas',todas)}
   mias.push(id);ls('p7-mias',mias);await vuelo;txt.value='';cuenta();noRe();azar();filtro='todo';pintar();
   decir(db?'Echada al buzón. Ya está colgada en el tablón.':'Echada al buzón. Se guarda en este navegador.');
