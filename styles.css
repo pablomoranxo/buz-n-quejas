@@ -1,8 +1,8 @@
-@font-face{font-family:'Anybody';font-display:swap;src:url(fonts/anybody.woff2);font-weight:100 900;font-stretch:50% 150%}
-@font-face{font-family:'Instrument Sans';font-display:swap;src:url(fonts/instrument-sans.woff2);font-weight:400 700;}
-@font-face{font-family:'Gochi Hand';font-display:swap;src:url(fonts/gochi-hand.woff2);font-weight:400;}
-@font-face{font-family:'Caveat';font-display:swap;src:url(fonts/caveat.woff2);font-weight:600;}
-@font-face{font-family:'Courier Prime';font-display:swap;src:url(fonts/courier-prime.woff2)}
+@font-face{font-family:'Anybody';font-display:swap;src:url(anybody.woff2);font-weight:100 900;font-stretch:50% 150%}
+@font-face{font-family:'Instrument Sans';font-display:swap;src:url(instrument-sans.woff2);font-weight:400 700;}
+@font-face{font-family:'Gochi Hand';font-display:swap;src:url(gochi-hand.woff2);font-weight:400;}
+@font-face{font-family:'Caveat';font-display:swap;src:url(caveat.woff2);font-weight:600;}
+@font-face{font-family:'Courier Prime';font-display:swap;src:url(courier-prime.woff2)}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1d1b33);--ink:light-dark(#161616,#f4f3ec);--lima:#d8e021;--hueso:#dedccd;--lila:#b9b6ff;--cielo:#a9d9f2;--teja:#f3b884;--neg:#161616}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -81,3 +81,10 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-size:15px;margin-bott
 dialog{border:0;background:none;padding:20px;max-width:440px;width:100%;color:var(--neg)}dialog::backdrop{background:#1d1b33b8}
 .arr{background:#f3f1e6;padding:34px 30px 24px;clip-path:polygon(2% 3%,34% 0,67% 2%,99% 0,97% 36%,100% 71%,98% 99%,61% 97%,30% 100%,0 97%,3% 62%,0 30%);background-image:linear-gradient(112deg,#0000 38%,#0001 38.4%,#0000 52%),linear-gradient(24deg,#0000 58%,#fff 58.4%,#0000 75%),linear-gradient(163deg,#0000 30%,#00000012 30.4%,#0000 46%)}
 .arr p{margin:0 0 14px}.arr button{border:1.5px solid #161616;background:none;min-height:44px;padding:0 16px}
+
+/* Texto de ejemplo escrito a mano (firma.js) */
+.hoja{isolation:isolate}
+.firma-capa{position:absolute;z-index:-1;left:24px;right:24px;top:24px;color:#161616;pointer-events:none}
+.firma-capa[hidden]{display:none}
+.firma-capa svg{display:block;overflow:visible}
+.hoja textarea.con-firma::placeholder{color:transparent}
