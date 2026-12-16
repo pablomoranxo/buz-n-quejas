@@ -2,6 +2,7 @@
 (() => {
 // --- Lo que puedes tocar ---
 const COLILLAS = 12;      // tiros por partida
+const ESPERA = [0.6, 2];  // el susto salta en un momento al azar entre estos segundos, ya con la puntuación en pantalla
 const VUELO = 0.55;       // segundos que tarda en llegar la colilla
 const PUNTOS = {vecina: 100, calcetin: 50, calzon: 75, camiseta: 25, sabana: 10, geranio: -50};
 const QUEJAS = ['¡Otra vez usted!', '¡Huelo a casino!', '¡Que está recién lavado!', '¡Lo pienso poner en el buzón!', '¡Incienso, dice!', '¡Que le veo, eh!'];
@@ -15,7 +16,7 @@ const c = lienzo.getContext('2d'), quieto = matchMedia('(prefers-reduced-motion:
 const H = 600, azar = (a, b) => a + Math.random() * (b - a), elige = a => a[Math.random() * a.length | 0];
 let W = 1100, s = 1, ventanas = [], cuerdas = [], visible = false, cuadro = 0, antes = 0;
 let j = {fase: 'inicio', quedan: COLILLAS, puntos: 0}, mira = {x: 500, y: 260}, t = 0;
-let record = 0, sonido = true;
+let espera = 0, record = 0, sonido = true;
 try { sonido = localStorage.getItem('p7-sonido') !== 'no'; } catch {}
 try { record = +localStorage.getItem('p7-colilla') || 0; } catch {}
 
@@ -44,6 +45,7 @@ function salir() {
   j.vecina = {v: elige(libres), t: 0, dura: azar(2.1, 3.2), dice: ''};
 }
 function empezar() {
+  if (espera) { saltar(); return; } // ¿con prisa por repetir? Pues sale ya
   if (sonido) susto.preparar();
   medir();
   j = {fase: 'juego', quedan: COLILLAS, puntos: 0, viento: 0, tiros: [], humos: [], carteles: []};
@@ -88,8 +90,13 @@ function caer({x, y}) {
 }
 // Se acaban las colillas... y la vecina baja a devolverlas.
 function rematar() {
-  j.fase = 'susto'; j.vecina = null;
-  susto(lienzo, {sonido}).then(acabar);
+  j.vecina = null;
+  acabar();
+  espera = setTimeout(saltar, azar(...ESPERA) * 1000);
+}
+function saltar() {
+  clearTimeout(espera); espera = 0;
+  if (visible) susto(lienzo, {sonido});
 }
 function acabar() {
   j.fase = 'fin';

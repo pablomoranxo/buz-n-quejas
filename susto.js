@@ -2,8 +2,7 @@
    susto(caja, {sonido}) devuelve una promesa que termina cuando acaba la escena. */
 window.susto = (() => {
 // --- Lo que puedes tocar (en segundos) ---
-const CALMA = 0.9;       // silencio antes de que salga: cuanto más largo, más susto
-const CARRERA = 0.85;    // lo que tarda en llegar a la pantalla
+const CARRERA = 0.3;     // lo que tarda en llegar a la pantalla
 const PEGADA = 0.9;      // lo que se queda estampada
 const CAIDA = 0.55;      // lo que tarda en escurrirse
 const VOLUMEN = 0.22;    // de 0 a 1
@@ -82,12 +81,12 @@ function chillar() {
     audio.resume();
     const n = audio.currentTime, fin = n + CARRERA, sal = audio.createGain();
     sal.connect(audio.destination);
-    sal.gain.setValueAtTime(.001, n); sal.gain.exponentialRampToValueAtTime(VOLUMEN, fin - .1); sal.gain.setValueAtTime(VOLUMEN, fin); sal.gain.linearRampToValueAtTime(0, fin + .3);
+    sal.gain.setValueAtTime(.001, n); sal.gain.exponentialRampToValueAtTime(VOLUMEN, n + .03); sal.gain.setValueAtTime(VOLUMEN, fin + .15); sal.gain.linearRampToValueAtTime(0, fin + .45);
     for (const [f, tipo] of [[520, 'sawtooth'], [787, 'square']]) {
       const o = audio.createOscillator(), v = audio.createOscillator(), p = audio.createGain(), g = audio.createGain();
       o.type = tipo; g.gain.value = .35; o.frequency.setValueAtTime(f, n); o.frequency.exponentialRampToValueAtTime(f * 2.1, fin);
       v.frequency.value = 23; p.gain.value = 60; v.connect(p).connect(o.frequency); o.connect(g).connect(sal);
-      o.start(n); v.start(n); o.stop(fin + .3); v.stop(fin + .3);
+      o.start(n); v.start(n); o.stop(fin + .5); v.stop(fin + .5);
     }
     // el chanclazo
     const b = audio.createBuffer(1, audio.sampleRate * .16, audio.sampleRate), d = b.getChannelData(0);
@@ -116,18 +115,18 @@ return Object.assign((marco, {sonido = true} = {}) => new Promise(listo => {
   capa.addEventListener('click', () => { if (llegada) acabar(); });
   const paso = ahora => {
     ini ||= ahora;
-    const t = (ahora - ini) / 1000, r = marco.getBoundingClientRect(), T1 = CALMA, T2 = T1 + CARRERA, T3 = T2 + PEGADA, T4 = T3 + CAIDA;
+    const t = (ahora - ini) / 1000, r = marco.getBoundingClientRect(), T1 = 0, T2 = T1 + CARRERA, T3 = T2 + PEGADA, T4 = T3 + CAIDA;
     if (t >= T4) { acabar(); return; }
     c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, VW, VH);
     // se va la luz
-    const luz = t < T3 ? Math.min(1, t / (CALMA * .7)) : 1 - (t - T3) / CAIDA;
+    const luz = t < T3 ? Math.min(1, t / .06) : 1 - (t - T3) / CAIDA;
     c.fillStyle = `rgba(20,18,40,${.72 * luz})`; c.fillRect(0, 0, VW, VH);
-    if (t > T1) {
+    if (t >= T1) {
       if (!grito) { grito = true; if (sonido) callar = chillar(); }
       const u = Math.min(1, (t - T1) / CARRERA), v = u ** 3.2, golpe = Math.max(0, Math.min(1, (u - .82) / .18)) ** 2;
-      const e0 = r.height / 1150, e1 = Math.max(Math.min(VW, VH) / 205, VH / 330), e = e0 * (e1 / e0) ** (u ** 1.7);
+      const e0 = r.height / 1150, e1 = Math.max(Math.min(VW, VH) / 205, VH / 330), e = e0 * (e1 / e0) ** (u ** 1.35);
       const x0 = r.left + r.width / 2, y0 = r.top + r.height * .6;
-      let x = x0 + (VW / 2 - x0) * v + Math.sin(t * 9.5) * 26 * (1 - u), y = y0 + (VH * .47 - y0) * v - Math.abs(Math.sin(t * 19)) * 26 * e * (1 - v);
+      let x = x0 + (VW / 2 - x0) * v + Math.sin(t * 9.5) * 26 * (1 - u), y = y0 + (VH * .47 - y0) * v - Math.abs(Math.sin(t * 45)) * 26 * e * (1 - v);
       const cae = Math.max(0, (t - T3) / CAIDA);
       y += cae ** 2 * VH * 1.5;
       c.save();
@@ -135,7 +134,7 @@ return Object.assign((marco, {sonido = true} = {}) => new Promise(listo => {
       if (u < .34) { c.beginPath(); c.rect(r.left, r.top, r.width, r.height); c.clip(); }
       bola(x, y + 370 * e, 120 * e, '#0005', 20 * e);
       c.translate(x, y); c.scale(e, e * (1 + cae * .12)); c.rotate(Math.sin(t * 9.5) * .07 * (1 - u));
-      vecina(u < 1 ? t : T2, u, golpe, u === 1);
+      vecina(u < 1 ? t * 2.4 : T2, u, golpe, u === 1);
       c.restore();
       if (u === 1) {
         llegada = true;
