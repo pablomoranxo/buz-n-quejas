@@ -95,7 +95,11 @@ $('#arrugar').onclick=()=>{const t=txt.value;if(!t.trim()){decir('No hay nada qu
  txt.value='';cuenta();decir('Arrugada. Tócala en el suelo si te arrepientes.')};
 
 // menú, papeles y arrastre
-$('#plegar').onclick=e=>{const c=$('#menu').classList.toggle('cerrado');e.currentTarget.setAttribute('aria-expanded',!c);e.currentTarget.setAttribute('aria-label',c?'Abrir el menú':'Plegar el menú')};
+const mesa=$('#mesa'),mas=$('#mas');
+const fin=()=>mesa.scrollLeft+mesa.clientWidth>mesa.scrollWidth-40;
+mas.onclick=()=>mesa.scrollTo({left:fin()?0:mesa.scrollLeft+mesa.clientWidth*.8,behavior:quieto?'auto':'smooth'});
+mesa.addEventListener('scroll',()=>{mas.textContent=fin()?'<< volver':'más >>'},{passive:true});
+document.querySelectorAll('[data-abre]').forEach(a=>a.addEventListener('click',()=>document.querySelector(`[data-juego="${a.dataset.abre}"]`).click()));
 const dlg=$('#dlg');$('#cerrar').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target==dlg)dlg.close()};
 let z=10;
 document.querySelectorAll('.o').forEach(o=>{let s=null,x=0,y=0,mv=false;
