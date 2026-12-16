@@ -9,7 +9,7 @@ const AGUA = 24;         // gotas por segundo
 const APAGADO = 2.6;     // segundos que tardas en volver a encenderlo
 const FRASES = ['¡Toma incienso!', '¡Fuera de mi patio!', '¡Por mis sábanas!', '¡Le di!', '¡Riego comunitario!'];
 // ---------------------------
-const boton = document.getElementById('regar');
+const boton = document.getElementById('regar'), portada = document.getElementById('inicio');
 if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) { boton?.remove(); return; }
 const capa = document.createElement('canvas'), c = capa.getContext('2d'), raiz = document.documentElement;
 capa.className = 'humo'; capa.setAttribute('aria-hidden', 'true');
@@ -52,7 +52,7 @@ function paso(ahora) {
   if (mojado) { mojado = Math.max(0, mojado - dt); if (!mojado) { raiz.classList.remove('mojado'); if (encendido) for (let i = 0; i < 5; i++) ceniza.push({x, y, vx: (Math.random() - .5) * 120, vy: -40 - Math.random() * 60, t: 0, r: 1.5, brasa: true}); } }
   if (activo && !mojado) { falta -= dt; if (falta <= 0) { falta = 1 / HUMO; nubes.push({x: x - 1, y: y - 3, t: 0, f: Math.random() * 6, l: (Math.random() - .5) * 8}); } }
   // la vecina: se asoma, corre hacia el cigarro y echa agua cuando lo tiene más o menos debajo
-  const quiere = riega && activo && y > 130;
+  const quiere = riega && activo && y > 130 && y < portada.getBoundingClientRect().bottom;   // solo vive en la portada
   v.sale += ((quiere || v.habla > 0 ? 1 : 0) - v.sale) * (1 - Math.exp(-dt * 9));
   v.habla = Math.max(0, v.habla - dt);
   const lado = v.x + 62, dif = x - lado;
